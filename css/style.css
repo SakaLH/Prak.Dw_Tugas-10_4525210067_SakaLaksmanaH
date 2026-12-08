@@ -1,0 +1,596 @@
+/* ==========================================================================
+   Kopi Sudut Kota - External Stylesheet (css/style.css)
+   Menggunakan CSS Variables (:root) dan override Bootstrap 5 terkontrol
+   ========================================================================== */
+
+:root {
+    /* Palet Identitas Kedai Kopi: 2 Warna Inti + 1 Aksen + Netral Hangat */
+    --brand-espresso: #2c1a12;
+    --brand-roast: #4a2c1d;
+    --brand-accent: #9e3e18;
+    --brand-accent-hover: #7e2f10;
+    --brand-accent-active: #63230a;
+
+    --surface-cream: #fbf7f2;
+    --surface-parchment: #f3ece2;
+    --surface-card: #ffffff;
+    --text-primary: #1e120c;
+    --text-secondary: #5a4236;
+    --border-subtle: #dccfc1;
+
+    /* Tipografi */
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+    /* Spacing, Border, Radius & Shadow */
+    --section-py: 4.5rem;
+    --radius-sm: 0.375rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.875rem;
+    --border-width: 1px;
+    --shadow-card: 0 6px 18px rgba(44, 26, 18, 0.08);
+    --shadow-modal: 0 16px 36px rgba(30, 18, 12, 0.22);
+
+    /* Override Variabel Bawaan Bootstrap 5 */
+    --bs-primary: #9e3e18;
+    --bs-primary-rgb: 158, 62, 24;
+    --bs-body-bg: var(--surface-cream);
+    --bs-body-color: var(--text-primary);
+    --bs-body-font-family: var(--font-sans);
+    --bs-border-color: var(--border-subtle);
+}
+
+/* Base Layer & Accessibility Affordances */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    background-color: var(--surface-cream);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Pointer cursor terpusat untuk elemen interaktif aktif */
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+label[for],
+[role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Fokus Keyboard Terlihat Jelas (WCAG AA >= 3:1) */
+:focus-visible {
+    outline: 3px solid var(--brand-accent);
+    outline-offset: 2px;
+}
+
+.custom-navbar :focus-visible,
+.site-footer :focus-visible {
+    outline: 3px solid #fbf7f2;
+    outline-offset: 2px;
+}
+
+/* Skip Link */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.75rem;
+    z-index: 1100;
+    background-color: var(--brand-espresso);
+    color: #ffffff;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    left: 0.75rem;
+}
+
+/* ==========================================================================
+   Navbar Kustom
+   ========================================================================== */
+.custom-navbar {
+    background-color: var(--brand-espresso);
+    border-bottom: var(--border-width) solid rgba(251, 247, 242, 0.14);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.brand-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #fbf7f2;
+    letter-spacing: -0.01em;
+}
+
+.brand-wordmark:hover,
+.brand-wordmark:focus {
+    color: #ffffff;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.5rem;
+    border: var(--border-width) solid #d6c3b0;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fbf7f2;
+}
+
+.custom-navbar .nav-link {
+    color: #efe5da;
+    font-weight: 500;
+    padding: 0.625rem 0.85rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(251, 247, 242, 0.12);
+}
+
+.custom-navbar .navbar-toggler {
+    border-color: rgba(251, 247, 242, 0.45);
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* ==========================================================================
+   Buttons Kustom (Target Sentuh >= 44px, State Hover/Active Jelas)
+   ========================================================================== */
+.btn-brand-primary {
+    background-color: var(--brand-accent);
+    border: var(--border-width) solid var(--brand-accent);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-brand-primary:hover {
+    background-color: var(--brand-accent-hover);
+    border-color: var(--brand-accent-hover);
+    color: #ffffff;
+}
+
+.btn-brand-primary:active {
+    background-color: var(--brand-accent-active);
+    border-color: var(--brand-accent-active);
+    color: #ffffff;
+}
+
+.btn-brand-outline {
+    background-color: transparent;
+    border: var(--border-width) solid var(--brand-roast);
+    color: var(--brand-espresso);
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-brand-outline:hover {
+    background-color: var(--brand-espresso);
+    border-color: var(--brand-espresso);
+    color: #ffffff;
+}
+
+.btn-brand-outline:active {
+    background-color: var(--text-primary);
+    color: #ffffff;
+}
+
+.btn-brand-accent {
+    background-color: var(--brand-accent);
+    border: var(--border-width) solid var(--brand-accent);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-brand-accent:hover {
+    background-color: var(--brand-accent-hover);
+    border-color: var(--brand-accent-hover);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Hero & Alert
+   ========================================================================== */
+.hero-section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.hero-kicker {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--brand-accent);
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.hero-lead {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 60ch;
+}
+
+.hero-media-frame {
+    background-color: var(--brand-espresso);
+    border: var(--border-width) solid var(--brand-roast);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-caption {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: #efe5da;
+    background-color: var(--brand-espresso);
+}
+
+.custom-alert {
+    background-color: var(--surface-parchment);
+    border: var(--border-width) solid var(--border-subtle);
+    border-left: 4px solid var(--brand-accent);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+}
+
+/* ==========================================================================
+   Section Typography & Statistik Cards
+   ========================================================================== */
+.stats-section {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+    background-color: var(--surface-parchment);
+    border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+}
+
+.stat-card {
+    background-color: var(--surface-card);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    height: 100%;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--brand-espresso);
+    margin-bottom: 0.35rem;
+}
+
+.stat-note {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Menu Cards (Gambar Tidak Terpotong atau Keluar dari Card)
+   ========================================================================== */
+.menu-section {
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+}
+
+.filter-group {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.btn-filter {
+    background-color: var(--surface-card);
+    border: var(--border-width) solid var(--border-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm) !important;
+}
+
+.btn-filter:hover {
+    background-color: var(--surface-parchment);
+    color: var(--text-primary);
+}
+
+.btn-filter.active {
+    background-color: var(--brand-espresso);
+    border-color: var(--brand-espresso);
+    color: #ffffff;
+}
+
+.menu-card {
+    background-color: var(--surface-card);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-roast);
+}
+
+/* Kontainer gambar memastikan gambar selalu pas di dalam card tanpa keluar batas */
+.card-img-frame {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: var(--brand-espresso);
+    overflow: hidden;
+    border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.menu-card .card-img-top {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 0;
+}
+
+.menu-card .card-body {
+    padding: 1.35rem;
+}
+
+.menu-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--brand-roast);
+    background-color: var(--surface-parchment);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.55rem;
+    margin-bottom: 0.6rem;
+}
+
+.menu-card .card-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.menu-card .card-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* State Box (Loading, Error, Empty) */
+.state-box {
+    background-color: var(--surface-parchment);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.state-box-error {
+    border-color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   Order Form & Info Panel
+   ========================================================================== */
+.order-section {
+    padding-top: var(--section-py);
+    padding-bottom: var(--section-py);
+    background-color: var(--surface-parchment);
+    border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.info-panel,
+.order-form-card {
+    background-color: var(--surface-card);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.info-panel-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+}
+
+.info-list {
+    list-style: none;
+    padding-left: 0;
+    display: grid;
+    gap: 0.6rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-control,
+.form-select {
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    color: var(--text-primary);
+    background-color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 0.2rem rgba(158, 62, 24, 0.2);
+}
+
+/* ==========================================================================
+   Modal Konfirmasi & Footer
+   ========================================================================== */
+.custom-modal {
+    background-color: var(--surface-card);
+    border: var(--border-width) solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+}
+
+.custom-modal .modal-header,
+.custom-modal .modal-footer {
+    border-color: var(--border-subtle);
+}
+
+.custom-modal .modal-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.custom-modal .btn-close {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.site-footer {
+    background-color: var(--brand-espresso);
+    color: #efe5da;
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+}
+
+.footer-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #ffffff;
+}
+
+.footer-meta {
+    font-size: 0.88rem;
+    color: #dfd2c4;
+}
+
+.footer-link {
+    color: #efe5da;
+    text-decoration: none;
+    font-size: 0.92rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Penyesuaian Mobile Kecil */
+@media (max-width: 575.98px) {
+
+    .hero-section,
+    .menu-section,
+    .order-section {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+}
